@@ -80,9 +80,9 @@ void browseCatalog(std::vector<Product>& products)
 	}
 
 	std::cout << std::left << std::setw(10) << "ID";
-	std::cout << std::setw(20) << "Product Name";
-	std::cout << std::setw(15) << "Type";
-	std::cout << std::setw(15) << "Price";
+	std::cout << std::left << std::setw(20) << "Product Name";
+	std::cout << std::left << std::setw(15) << "Type";
+	std::cout << std::right << std::setw(15) << "Price";
 	std::cout << std::right << std::setw(15) << "Quantity";
 	std::cout << std::right << std::setw(15) << "Status" << '\n';
 
@@ -175,7 +175,7 @@ void purchaseProducts(std::vector<Customer>& customer, std::vector<Product>& pro
 
 			std::cout << "Welcome customer: " << purchasingCust.getCustomer()->getFullName() << '\n';
 
-			std::string_view productIDPrompt{ "What is your Product ID? (-1 to go back to the Shopping Main Menu): " };
+			std::string_view productIDPrompt{ "What would you like to buy? (Hint: Use Product ID) (-1 to go back to the Shopping Main Menu): " };
 
 			int productID{ getID(productIDPrompt) };
 
@@ -223,6 +223,7 @@ void purchaseProducts(std::vector<Customer>& customer, std::vector<Product>& pro
 					else
 					{
 						orderStatus = Transaction::Unsuccessful;
+						pressToContinue();
 						break;
 					}
 
@@ -296,7 +297,7 @@ void viewTransactionHistory(std::vector<Customer>& customer, std::vector<Product
 			std::cout << '\n';
 
 			transactionCustomer->printTransactionPurchase();
-			pressToContinue();
+			return;
 		}
 	}
 }
@@ -323,7 +324,7 @@ void viewPurchaseTransaction(std::vector<Customer>& customer, std::vector<Produc
 			std::cout << '\n';
 
 			transactionCustomer->printItemsBought();
-			pressToContinue();
+			return;
 		}
 	}
 

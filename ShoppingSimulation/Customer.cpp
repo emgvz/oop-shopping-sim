@@ -122,17 +122,19 @@ void Customer::printItemsBought() const
         return;
     }
 
-    std::cout << "Hi! " << getFullName() << ". These are your products" << '\n' << '\n';
+    std::cout << "Hi! " << getFullName() << ". These are your products." << '\n' << '\n';
 
 
     std::cout << std::left << std::setw(10) << "ID";
-    std::cout << std::setw(20) << "Product Name";
-    std::cout << std::setw(15) << "Type";
-    std::cout << std::setw(15) << "Price";
+    std::cout << std::left << std::setw(20) << "Product Name";
+    std::cout << std::left << std::setw(15) << "Type";
+    std::cout << std::right << std::setw(15) << "Price";
     std::cout << std::right << std::setw(15) << "Quantity";
     std::cout << std::right << std::setw(15) << "Total" << '\n';
 
-    std::cout << "==========================================================================================" << "\n" << "\n";
+    const std::string divider(91, '=');
+
+    std::cout << divider << "\n\n";
 
     for (const Product& p : m_productsOwned)
     {
@@ -140,7 +142,8 @@ void Customer::printItemsBought() const
         std::cout << '\n';
     }
 
-    std::cout << "==========================================================================================" << "\n" << "\n";
+    std::cout << '\n' << divider << "\n\n";
+
 }
 
 void Customer::printTransactionBank() const
@@ -154,14 +157,15 @@ void Customer::printTransactionBank() const
     std::cout << "Viewing transactions of " << getFullName() << '\n' << '\n';
 
     std::cout << std::left << std::setw(10) << "ID";
-    std::cout << std::setw(20) << "Account Type";
-    std::cout << std::setw(20) << "Transaction Type";
+    std::cout << std::left << std::setw(20) << "Account Type";
+    std::cout << std::left << std::setw(20) << "Transaction Type";
     std::cout << std::right << std::setw(20) << "Transaction Amount";
     std::cout << std::right << std::setw(15) << "Balance";
     std::cout << std::right << std::setw(15) << "Status" << '\n';
 
+    const std::string divider(100, '=');
 
-    std::cout << "====================================================================================================" << "\n" << "\n";
+    std::cout << divider << "\n\n";
 
     for (const Transaction& t : m_custTransaction)
     {
@@ -169,7 +173,7 @@ void Customer::printTransactionBank() const
         std::cout << '\n';
     }
 
-    std::cout << "====================================================================================================" << "\n" << "\n";
+    std::cout << '\n' << divider << "\n\n";
 
 }
 
@@ -181,18 +185,21 @@ void Customer::printTransactionPurchase() const
         return;
     }
 
-    std::cout << std::left << std::setw(10) << "ID";
-    std::cout << std::left << std::setw(20) << "Account Type";
-    std::cout << std::left << std::setw(20) << "Transaction Type";
-    std::cout << std::left << std::setw(20) << "Product Type";
-    std::cout << std::right << std::setw(15) << "Product Name";
-    std::cout << std::right << std::setw(15) << "Unit Price";
-    std::cout << std::right << std::setw(15) << "Quantity Bought";
-    std::cout << std::right << std::setw(15) << "Transaction Amount";
-    std::cout << std::right << std::setw(15) << "Balance";
-    std::cout << std::right << std::setw(10) << "Status" << '\n';
+    std::cout << std::left << std::setw(6) << "ID";
+    std::cout << std::left << std::setw(15) << "Account Type";
+    std::cout << std::left << std::setw(18) << "Transaction Type";
+    std::cout << std::left << std::setw(15) << "Product Type";
+    std::cout << std::left << std::setw(18) << "Product Name";
 
-    std::cout << "====================================================================================================" << "\n" << "\n";
+    std::cout << std::right << std::setw(13) << "Unit Price";
+    std::cout << std::right << std::setw(11) << "Quantity";
+    std::cout << std::right << std::setw(20) << "Transaction Amount";
+    std::cout << std::right << std::setw(14) << "Balance";
+    std::cout << std::right << std::setw(12) << "Status" << '\n';
+
+    const std::string divider(143, '=');
+
+    std::cout << divider << "\n\n";
 
     for (const Transaction& t : m_custTransaction)
     {
@@ -200,7 +207,7 @@ void Customer::printTransactionPurchase() const
         std::cout << '\n';
     }
 
-    std::cout << "====================================================================================================" << "\n" << "\n";
+    std::cout << '\n' << divider << "\n\n";
 
 }
 
