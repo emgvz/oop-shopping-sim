@@ -15,7 +15,7 @@ public:
 		School,
 		Food,
 		Clothing,
-		Medical
+		Medical,
 	};
 
 	enum Status

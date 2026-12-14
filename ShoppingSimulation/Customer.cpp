@@ -109,9 +109,14 @@ void Customer::addPurchasedItems(Product product, int custQtyPurchase)
     m_productsOwned.push_back(product);
 }
 
-void Customer::addTransactionItems(Transaction transaction)
+void Customer::addBankingTransaction(Transaction transaction)
 {
-    m_custTransaction.push_back(transaction);
+    m_custBankingTransaction.push_back(transaction);
+}
+
+void Customer::addShoppingTransaction(Transaction transaction)
+{
+    m_custShoppingTransaction.push_back(transaction);
 }
 
 void Customer::printItemsBought() const
@@ -148,7 +153,7 @@ void Customer::printItemsBought() const
 
 void Customer::printTransactionBank() const
 {
-    if (m_custTransaction.empty())
+    if (m_custBankingTransaction.empty())
     {
         std::cout << "There are no transactions available." << '\n' << '\n';
         return;
@@ -167,7 +172,7 @@ void Customer::printTransactionBank() const
 
     std::cout << divider << "\n\n";
 
-    for (const Transaction& t : m_custTransaction)
+    for (const Transaction& t : m_custBankingTransaction)
     {
         t.printTransactionBank();
         std::cout << '\n';
@@ -179,7 +184,7 @@ void Customer::printTransactionBank() const
 
 void Customer::printTransactionPurchase() const
 {
-    if (m_productsOwned.empty())
+    if (m_custShoppingTransaction.empty())
     {
         std::cout << "There are no transactions available." << '\n' << '\n';
         return;
@@ -201,7 +206,7 @@ void Customer::printTransactionPurchase() const
 
     std::cout << divider << "\n\n";
 
-    for (const Transaction& t : m_custTransaction)
+    for (const Transaction& t : m_custShoppingTransaction)
     {
         t.printTransactionPurchase();
         std::cout << '\n';

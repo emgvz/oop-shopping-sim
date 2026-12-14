@@ -26,7 +26,7 @@ public:
 
 	Transaction() = default;
 
-	// constructor for Transcation::Type == Withdrawal OR Deposit
+	// constructor for Transacation::Type == Withdrawal OR Deposit
 	Transaction(BankAccount::Type accountType,
 				Transaction::Type transactionType,
 				double transactionAmount,
@@ -58,7 +58,8 @@ public:
 	void setBalanceAfter(double balanceAfter) { m_balanceAfter = balanceAfter; }
 
 	// getters
-	int getTransactionID() const { return m_transactionID; }
+	int getBankTransactionID() const { return m_bankTransactionID; }
+	int getShopTransactionID() const { return m_shopTransactionID; }
 	BankAccount::Type getAccountType() const { return m_accountType; }
 	Transaction::Type getTransactionType() const { return m_transactionType; }
 	Product::Type getProductType() const { return m_productType; }
@@ -69,15 +70,16 @@ public:
 	double getBalanceAfter() const { return m_balanceAfter; }
 	Transaction::Status getTransactionStatus() const { return m_transactionStatus; }
 	
-
 	void printTransactionBank() const;
 	void printTransactionPurchase() const;
 	
-	
 private:
 
-	static inline int s_idIdentifier { 1 };
+	static inline int s_bankTIdentifier { 1 };
+	static inline int s_shopTIdentifier{ 1 };
 	int m_transactionID{};
+	int m_bankTransactionID{};
+	int m_shopTransactionID{};
 	BankAccount::Type m_accountType{};
 	Transaction::Type m_transactionType{};
 	Transaction::Status m_transactionStatus{};
@@ -101,7 +103,7 @@ inline Transaction::Transaction(BankAccount::Type accountType,
 	Transaction::Status status
 	) :
 
-	m_transactionID{ s_idIdentifier++ },
+	m_bankTransactionID{ s_bankTIdentifier++ },
 	m_accountType{ accountType },
 	m_transactionType{ transactionType },
 	m_transactionAmount{ transactionAmount },
@@ -120,7 +122,7 @@ inline Transaction::Transaction(BankAccount::Type accountType,
 	Transaction::Status status
 	) :
 
-	m_transactionID { s_idIdentifier++},
+	m_shopTransactionID { s_shopTIdentifier++},
 	m_accountType { accountType },
 	m_transactionType { transactionType},
 	m_productType { productType },

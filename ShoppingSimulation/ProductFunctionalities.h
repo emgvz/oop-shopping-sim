@@ -260,7 +260,7 @@ void purchaseProducts(std::vector<Customer>& customer, std::vector<Product>& pro
 					// add purchased items to customer's shopping cart, prints their items (switching status and calculating total by getPrice() * getQty()
 
 					purchasingCust.getCustomer()->addPurchasedItems(*product, custQtyPurchase); // we're deferencing the pointer here to unwrap it
-					purchasingCust.getCustomer()->addTransactionItems(newTransaction);
+					purchasingCust.getCustomer()->addShoppingTransaction(newTransaction);
 					purchasingCust.getCustomer()->printTransactionPurchase();
 
 					pressToContinue();
@@ -344,7 +344,6 @@ void showShoppingMenu(std::vector<Customer>& customers, std::vector<Product>& pr
 		std::cout << "\t2. Make a Purchase" << '\n';
 		std::cout << "\t3. View Purchase Transaction" << '\n';
 		std::cout << "\t4. View Purchased Items" << '\n';
-
 		std::cout << "\t5. Back to Main Menu" << '\n' << '\n';
 
 		std::cout << "Please choose an option: ";

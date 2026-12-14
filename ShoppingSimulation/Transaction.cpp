@@ -29,7 +29,7 @@ std::string_view convertStatusTypeToStr(Transaction::Status status)
 
 void Transaction::printTransactionBank() const
 {
-	std::cout << std::left << std::setw(10) << getTransactionID();
+	std::cout << std::left << std::setw(10) << getBankTransactionID();
 	std::cout << std::left << std::setw(20) << convertBankAccountTypeToStr(getAccountType());
 	std::cout << std::left << std::setw(20) << convertTransactionTypeToStr(getTransactionType());
 	std::cout << std::right << std::setw(20) << std::format("${:.2f}", getTransactionAmount());
@@ -39,7 +39,7 @@ void Transaction::printTransactionBank() const
 
 void Transaction::printTransactionPurchase() const
 {
-	std::cout << std::left << std::setw(6) << getTransactionID();
+	std::cout << std::left << std::setw(6) << getShopTransactionID();
 	std::cout << std::left << std::setw(15) << convertBankAccountTypeToStr(getAccountType());
 	std::cout << std::left << std::setw(18) << convertTransactionTypeToStr(getTransactionType());
 	std::cout << std::left << std::setw(15) << convertTypeToStr(getProductType());

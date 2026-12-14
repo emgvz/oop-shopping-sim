@@ -372,7 +372,7 @@ PurchasingCustomer handleTransactionProcess(std::vector<Customer>& customers, st
 
                     // added to customer's transaction vector
 
-                    customer->addTransactionItems(newTransaction);
+                    customer->addBankingTransaction(newTransaction);
                     customer->printTransactionBank();
 
                     pressToContinue();

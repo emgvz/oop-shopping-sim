@@ -31,7 +31,8 @@ private:
     std::vector<Product> m_productsOwned{};
     std::vector<Product> wishlistProducts{};
 
-    std::vector<Transaction> m_custTransaction{};
+    std::vector<Transaction> m_custBankingTransaction{};
+    std::vector<Transaction> m_custShoppingTransaction{};
     
     // constructors
 public:
@@ -83,7 +84,8 @@ public:
 
     void addPurchasedItems(Product product, int custQtyPurchase);
     void printItemsBought() const;
-    void addTransactionItems(Transaction transaction);
+    void addBankingTransaction(Transaction bankingtransaction);
+    void addShoppingTransaction(Transaction shoppingtransaction);
     void printTransactionBank() const;
     void printTransactionPurchase() const;
 };
