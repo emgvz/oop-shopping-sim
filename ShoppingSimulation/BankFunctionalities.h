@@ -4,10 +4,28 @@
 #include "PurchasingCustomer.h"
 #include "Transaction.h"
 
+bool checkLength(std::string str, std::size_t length)
+{
+    if (str.length() <= length)
+    {
+        return true;
+    }
+
+    std::cout << "Input cannot exceed " << length << " characters." << "\n";
+    return false;
+}
+
 // create customer details
 
 std::string createData(int& promptTracker)
 {
+    constexpr std::size_t MAX_FIRST_NAME_LENGTH{ 14 };
+    constexpr std::size_t MAX_LAST_NAME_LENGTH{ 14 };
+    constexpr std::size_t MAX_EMAIL_LENGTH{ 29 };
+    constexpr std::size_t MAX_PHONE_LENGTH{ 9 };
+    constexpr std::size_t MAX_ADDRESS_LENGTH{ 19 };
+    constexpr std::size_t MAX_OCCUPATION_LENGTH{ 19 };
+
     std::string quitPrompt{ "\nYou can quit anytime by typing quit or QUIT to any of the fields below\n" };
     std::string newData{};
     std::string prompt{ "What is your " };
@@ -15,24 +33,32 @@ std::string createData(int& promptTracker)
     switch (promptTracker)
     {
     case 0:
-
         prompt += "first name?: ";
         std::cout << quitPrompt;
         std::cout << prompt;
 
         std::getline(std::cin >> std::ws, newData);
 
-        promptTracker++;
-        return newData;
+        if (checkLength(newData, MAX_FIRST_NAME_LENGTH))
+        {
+            promptTracker++;
+            return newData;
+        }
 
+        return "";
     case 1:
         prompt += "last name?: ";
         std::cout << prompt;
 
         std::getline(std::cin >> std::ws, newData);
 
-        promptTracker++;
-        return newData;
+        if (checkLength(newData, MAX_LAST_NAME_LENGTH))
+        {
+            promptTracker++;
+            return newData;
+        }
+
+        return "";
 
     case 2:
         prompt += "email?: ";
@@ -40,8 +66,13 @@ std::string createData(int& promptTracker)
 
         std::getline(std::cin >> std::ws, newData);
 
-        promptTracker++;
-        return newData;
+        if (checkLength(newData, MAX_EMAIL_LENGTH))
+        {
+            promptTracker++;
+            return newData;
+        }
+
+        return "";
 
     case 3:
         prompt += "phone number?: ";
@@ -49,8 +80,13 @@ std::string createData(int& promptTracker)
 
         std::getline(std::cin >> std::ws, newData);
 
-        promptTracker++;
-        return newData;
+        if (checkLength(newData, MAX_PHONE_LENGTH))
+        {
+            promptTracker++;
+            return newData;
+        }
+        
+        return "";
 
     case 4:
         prompt += "address?: ";
@@ -58,18 +94,30 @@ std::string createData(int& promptTracker)
 
         std::getline(std::cin >> std::ws, newData);
 
-        promptTracker++;
-        return newData;
+        if (checkLength(newData, MAX_ADDRESS_LENGTH))
+        {
+            promptTracker++;
+            return newData;
+        }
+
+        return "";
 
     case 5:
         prompt += "occupation?: ";
         std::cout << prompt;
 
         std::getline(std::cin >> std::ws, newData);
-        promptTracker = 0; // reset back to 0 // when user manages to reach the end 
 
-        return newData;
+        if (checkLength(newData, MAX_OCCUPATION_LENGTH))
+        {
+            promptTracker = 0; // reset back to 0 // when user manages to reach the end 
+            return newData;
+        }
+
+        return "";
     }
+
+    
 }
 
 void pressToContinue()
@@ -79,23 +127,72 @@ void pressToContinue()
     std::cin.get(); // waits for the user to press something
 }
 
-void viewAccountDetails(const std::vector<Customer>& customers)
+void viewAccountDetails(const std::vector<Customer>& customers, int p)
 {
     clearScreen();
 
     if (customers.empty())
     {
-        std::cout << "There are no customers available to view " << '\n' << '\n';
+        std::cout << "No customers available to view!" << '\n';
         return;
     }
 
-    std::cout << "Here are the customer's details registered in the Bank of Romnie" << '\n';
+    std::string divider(0, '=');
 
-    for (const Customer& customer : customers)
+    switch (p)
     {
-        customer.printInformation();
+    case 1:
+
+        divider = std::string(168, '=');
+        std::cout << std::left << std::setw(10) << "ID";
+        std::cout << std::left << std::setw(15) << "First name";
+        std::cout << std::left << std::setw(15) << "Last name";
+        std::cout << std::left << std::setw(30) << "Email";
+        std::cout << std::left << std::setw(18) << "Phone number";
+        std::cout << std::left << std::setw(20) << "Address";
+        std::cout << std::left << std::setw(20) << "Occupation";
+        std::cout << std::right << std::setw(20) << "Chequing Balance";
+        std::cout << std::right << std::setw(20) << "Savings Balance" << '\n';
+
+        std::cout << divider << "\n\n";
+
+        break;
+
+    case 2:
+
+        divider = std::string(80, '=');
+        std::cout << std::left << std::setw(10) << "ID";
+        std::cout << std::left << std::setw(15) << "First name";
+        std::cout << std::left << std::setw(15) << "Last name";
+        std::cout << std::right << std::setw(20) << "Chequing Balance";
+        std::cout << std::right << std::setw(20) << "Savings Balance" << '\n';
+        
+        std::cout << divider << "\n\n";
+
+        break;
+    case 3:
+
+        divider = std::string(118, '=');
+        std::cout << std::left << std::setw(10) << "ID";
+        std::cout << std::left << std::setw(15) << "First name";
+        std::cout << std::left << std::setw(15) << "Last name";
+        std::cout << std::left << std::setw(30) << "Email";
+        std::cout << std::left << std::setw(18) << "Phone number";
+        std::cout << std::left << std::setw(20) << "Address";
+        std::cout << std::left << std::setw(20) << "Occupation" << '\n';
+        
+        std::cout << divider << "\n\n";
+
+        break;
+    }
+
+    for (const Customer& c : customers)
+    {
+        c.printInformation(p);
         std::cout << '\n';
     }
+
+    std::cout << "\n" << divider << "\n\n";
 }
 
 Customer* findCustomerByAccountId(std::vector<Customer>& customers, int customerId)
@@ -120,7 +217,6 @@ int getAccountTypeChoice(Transaction::Type transactionType, std::string_view pro
         std::cout << "\t1. Chequing Account" << '\n';
         std::cout << "\t2. Savings Account" << '\n' << '\n';
 
-        
         if (transactionType == Transaction::Withdrawal || transactionType == Transaction::Deposit || transactionType == Transaction::Purchase)
         // if transaction is either withdraw or deposit
         std::cout << prompt;
@@ -309,6 +405,9 @@ PurchasingCustomer handleTransactionProcess(std::vector<Customer>& customers, st
     
     while (true)
     {
+        const int custFundsTrack{ 2 };
+        viewAccountDetails(customers, custFundsTrack);
+
         std::string accountIDPrompt{ "What is your Account ID? (-1 to go back to the "+ std::string(bankShoppingMainMenuStr(transactionType)) + "Main Menu): "};
 
         int accountID( getID(accountIDPrompt) );
@@ -474,8 +573,6 @@ bool printTemporaryCustomer(Customer customer)
             continue;
         }
     }
-
-
 }
 
 void viewBankTransaction(std::vector<Customer>& customers)
@@ -616,17 +713,24 @@ void editUpdateAccounts(std::vector<Customer>& customers)
 {
     while (true)
     {
-        clearScreen();
+        const int edit{ 3 };
+        viewAccountDetails(customers, edit);
 
         std::cout << "Before we make changes to your account, first we would like to ask for your Account ID." << '\n';
         std::string_view accountIDPrompt{ "What is your Account ID? (-1 to go back to the Bank Main Menu): " };
 
         int accountID{ getID(accountIDPrompt)};
+
+        if (accountID == -1)
+        {
+            return;
+        }
+
         Customer* customer{ findCustomerByAccountId(customers, accountID) };
 
         if (customer != nullptr)
         {
-            customer->printInformation();
+            customer->printInformationIndividual();
 
             int choice{ printEditMenuOptions() };
 
@@ -643,7 +747,7 @@ void editUpdateAccounts(std::vector<Customer>& customers)
                 std::cout << "First name successfully changed!" << "\n" << "\n";
 
                 std::cout << "\n--- Updated Account Details ---\n";
-                customer->printInformation();
+                customer->printInformationIndividual();
 
                 pressToContinue();
                 return;
@@ -657,7 +761,7 @@ void editUpdateAccounts(std::vector<Customer>& customers)
                 std::cout << "Last name successfully changed!" << "\n" << "\n";
 
                 std::cout << "\n--- Updated Account Details ---\n";
-                customer->printInformation();
+                customer->printInformationIndividual();
 
                 pressToContinue();
                 return;
@@ -671,7 +775,7 @@ void editUpdateAccounts(std::vector<Customer>& customers)
                 std::cout << "Email successfully changed!" << "\n" << "\n";
 
                 std::cout << "\n--- Updated Account Details ---\n";
-                customer->printInformation();
+                customer->printInformationIndividual();
 
                 pressToContinue();
                 return;
@@ -685,7 +789,7 @@ void editUpdateAccounts(std::vector<Customer>& customers)
                 std::cout << "Phone number successfully changed!" << "\n" << "\n";
 
                 std::cout << "\n--- Updated Account Details ---\n";
-                customer->printInformation();
+                customer->printInformationIndividual();
 
                 pressToContinue();
                 return;
@@ -700,7 +804,7 @@ void editUpdateAccounts(std::vector<Customer>& customers)
                 std::cout << "Address successfully changed!" << "\n" << "\n";
 
                 std::cout << "\n--- Updated Account Details ---\n";
-                customer->printInformation();
+                customer->printInformationIndividual();
 
                 pressToContinue();
                 return;
@@ -714,7 +818,7 @@ void editUpdateAccounts(std::vector<Customer>& customers)
                 std::cout << "Occupation successfully changed!" << "\n" << "\n";
 
                 std::cout << "\n--- Updated Account Details ---\n";
-                customer->printInformation();
+                customer->printInformationIndividual();
 
                 pressToContinue();
                 return;
@@ -747,12 +851,12 @@ void testData(std::vector<Customer>& customers)
 
     Customer d(BankAccount(BankAccount::chequing, 200.00),
         BankAccount(BankAccount::savings, 400.00),
-        "TEST",
-        "TEST",
-        "TEST EMAIL",
-        "TEST PHONE",
-        "TEST ADDRESS",
-        "TEST OCCUPATION");
+        "John",
+        "Doe",
+        "johndoe123@yahoo.com",
+        "123456789",
+        "Google St",
+        "Software Engineer");
 
     customers.push_back(d);
 }
@@ -773,6 +877,7 @@ void showBankingMenu(std::vector<Customer>& customers, std::vector<Product>& pro
         std::cout << "\t7. Back to Main Menu" << '\n' << '\n';
 
         int option{};
+        const int allOptions{ 1 };
 
         std::cout << "Please choose an option: ";
         std::cin >> option;
@@ -789,7 +894,7 @@ void showBankingMenu(std::vector<Customer>& customers, std::vector<Product>& pro
         switch (option)
         {
         case 1:
-            viewAccountDetails(customers);
+            viewAccountDetails(customers, allOptions);
             pressToContinue();
             break;
 

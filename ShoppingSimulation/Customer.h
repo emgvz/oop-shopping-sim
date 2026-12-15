@@ -79,7 +79,7 @@ public:
     BankAccount& getSavingsAccount() { return m_savingsAccount; }
     
     void printInformationIndividual() const;
-    void printInformation() const;
+    void printInformation(int statement) const;
     void printBalances() const;
 
     void addPurchasedItems(Product product, int custQtyPurchase);

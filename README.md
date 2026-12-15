@@ -40,7 +40,10 @@ git clone https://github.com/emgvz/oop-shopping-sim.git
 5.  Run the application by clicking the **Local Windows Debugger** (Play) button in the Visual Studio toolbar. Alternatively, press `Ctrl + F5`.
 
 ## Usage
+**Note:** For the best viewing experience, maximize the console window. Some tables and formatted output may not display correctly in smaller window sizes.
+
 The application provides users with two main functionalities: Banking and Shopping. By using a menu-driven interface, users can navigate between these features and perform various operations.
+
 
 ### Banking
 1. View Account Details

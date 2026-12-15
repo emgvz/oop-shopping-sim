@@ -46,7 +46,6 @@ public:
 		Transaction::Status status);
 	// date and time will be added later in this format Hours::Minutes::Seconds
 	
-
 	// setters
 	void setBankAccountType(BankAccount::Type accountType) { m_accountType = accountType; }
 	void setTransactionType(Transaction::Type transactionType) { m_transactionType = transactionType; }

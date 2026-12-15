@@ -56,7 +56,7 @@ void Product::printProductsCust() const
 	std::cout << std::left << std::setw(10) << getPID();
 	std::cout << std::left << std::setw(20) << getPName();
 	std::cout << std::left << std::setw(15) << convertTypeToStr(getPType());
-	std::cout << std::right<< std::setw(15) << std::format("${:.2f}", getPrice());
+	std::cout << std::right << std::setw(15) << std::format("${:.2f}", getPrice());
 	std::cout << std::right << std::setw(15) << getQuantity();
 	std::cout << std::right << std::setw(15) << std::format("${:.2f}", totalCost);
 }

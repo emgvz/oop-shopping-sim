@@ -46,43 +46,65 @@ bool Customer::withdrawFromAccount(BankAccount::Type bankAccountType, double amo
 
 void Customer::printInformationIndividual() const
 {
-    std::cout << "\n-------------------------------------\n";    
-/*    std::cout << "ID: " << getId() << '\n';*/
-    std::cout << "First name: " << getfName() << '\n';
-    std::cout << "Last name: " << getlName() << '\n';
-    std::cout << "Email: " << getEmail() << '\n';
-    std::cout << "Phone number: " << getPhone() << '\n';
-    std::cout << "Address: " << getAddress() << '\n';
-    std::cout << "Occupation: " << getOccupation() << '\n';
+    const std::string divider(168, '=');
     
-    std::cout << "\nInitial checking balance: ";
-    m_chequingAccount.printBalance();
+    std::cout << '\n';
 
-    std::cout << "Initial savings balance: ";
-    m_savingsAccount.printBalance();
+    std::cout << std::left << std::setw(10) << "ID";
+    std::cout << std::left << std::setw(15) << "First name";
+    std::cout << std::left << std::setw(15) << "Last name";
+    std::cout << std::left << std::setw(30) << "Email";
+    std::cout << std::left << std::setw(18) << "Phone number";
+    std::cout << std::left << std::setw(20) << "Address";
+    std::cout << std::left << std::setw(20) << "Occupation";
+    std::cout << std::right << std::setw(20) << "Chequing Balance";
+    std::cout << std::right << std::setw(20) << "Savings Balance" << '\n';
 
-    std::cout << "-------------------------------------\n\n";
+    std::cout << divider << "\n\n";
+
+    printInformation(1);
+    std::cout << '\n';
+
+    std::cout << '\n' << divider << "\n\n";
 }
 
-void Customer::printInformation() const
+
+void Customer::printInformation(int statement) const
 {
-    std::cout << "\n-------------------------------------\n";
-    std::cout << "Hi " << getFullName() << '\n';
-    std::cout << "ID: " << getId() << '\n';
-    std::cout << "First name: " << getfName() << '\n';
-    std::cout << "Last name: " << getlName() << '\n';
-    std::cout << "Email: " << getEmail() << '\n';
-    std::cout << "Phone number: " << getPhone() << '\n';
-    std::cout << "Address: " << getAddress() << '\n';
-    std::cout << "Occupation: " << getOccupation() << '\n';
-    
-    std::cout << "\nChecking account balance: "; 
-    m_chequingAccount.printBalance();
-    
-    std::cout << "Savings account balance: ";
-    m_savingsAccount.printBalance();
-    
-    std::cout << "-------------------------------------\n\n";
+    switch (statement)
+    {
+    case 1:
+        std::cout << std::left << std::setw(10) << getId();
+        std::cout << std::left << std::setw(15) << getfName();
+        std::cout << std::left << std::setw(15) << getlName();
+
+        std::cout << std::left << std::setw(30) << getEmail();
+        std::cout << std::left << std::setw(18) << getPhone();
+        std::cout << std::left << std::setw(20) << getAddress();
+        std::cout << std::left << std::setw(20) << getOccupation();
+
+        std::cout << std::right << std::setw(20) << std::format("${:.2f}", m_chequingAccount.getBalance());
+        std::cout << std::right << std::setw(20) << std::format("${:.2f}", m_savingsAccount.getBalance());
+        break;
+
+    case 2:
+        std::cout << std::left << std::setw(10) << getId();
+        std::cout << std::left << std::setw(15) << getfName();
+        std::cout << std::left << std::setw(15) << getlName();
+        std::cout << std::right << std::setw(20) << std::format("${:.2f}", m_chequingAccount.getBalance());
+        std::cout << std::right << std::setw(20) << std::format("${:.2f}", m_savingsAccount.getBalance());
+        break;
+
+    case 3:
+        std::cout << std::left << std::setw(10) << getId();
+        std::cout << std::left << std::setw(15) << getfName();
+        std::cout << std::left << std::setw(15) << getlName();
+        std::cout << std::left << std::setw(30) << getEmail();
+        std::cout << std::left << std::setw(18) << getPhone();
+        std::cout << std::left << std::setw(20) << getAddress();
+        std::cout << std::left << std::setw(20) << getOccupation();
+        break;
+    }
     
 }
 
@@ -128,8 +150,6 @@ void Customer::printItemsBought() const
     }
 
     std::cout << "Hi! " << getFullName() << ". These are your products." << '\n' << '\n';
-
-
     std::cout << std::left << std::setw(10) << "ID";
     std::cout << std::left << std::setw(20) << "Product Name";
     std::cout << std::left << std::setw(15) << "Type";
